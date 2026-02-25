@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aagman AI — Join the Team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #141416;
+            --surface-2: #1c1c21;
+            --border: #2a2a30;
+            --text: #f0f0f2;
+            --text-muted: #8a8a96;
+            --accent: #6c5ce7;
+            --accent-light: #a29bfe;
+            --accent-glow: rgba(108, 92, 231, 0.15);
+            --green: #00d2a0;
+            --green-glow: rgba(0, 210, 160, 0.12);
+            --orange: #f39c12;
+            --orange-glow: rgba(243, 156, 18, 0.12);
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        /* Layout */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 72px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-light);
+            margin-bottom: 12px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-logo {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 28px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text), var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto 36px;
+            line-height: 1.6;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .tag.highlight {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent-light);
+        }
+
+        /* ===== VISION ===== */
+        .vision-text {
+            font-size: 22px;
+            line-height: 1.7;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        .vision-text em {
+            color: var(--accent-light);
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        /* ===== FOUNDER QUOTE ===== */
+        .founder-quote {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-top: 32px;
+            position: relative;
+        }
+
+        .founder-quote::before {
+            content: '\201C';
+            font-size: 64px;
+            color: var(--accent);
+            position: absolute;
+            top: 16px;
+            left: 28px;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .quote-text {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--text);
+            padding-left: 8px;
+            font-style: italic;
+        }
+
+        .quote-author {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quote-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .quote-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .quote-title {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ===== SIGNAL CARDS ===== */
+        .signal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .signal-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .signal-card:hover {
+            border-color: var(--accent);
+        }
+
+        .signal-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .signal-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .signal-value.green { color: var(--green); }
+        .signal-value.accent { color: var(--accent-light); }
+        .signal-value.orange { color: var(--orange); }
+
+        .signal-label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ===== FOUNDERS ===== */
+        .founder-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s;
+        }
+
+        .founder-card:hover {
+            border-color: var(--accent);
+        }
+
+        .founder-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .founder-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent), var(--green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .founder-avatar.alt {
+            background: linear-gradient(135deg, var(--orange), #e74c3c);
+        }
+
+        .founder-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .founder-role {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .founder-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .badge {
+            padding: 3px 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .badge.green {
+            background: var(--green-glow);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .founder-bio {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .founder-achievements {
+            list-style: none;
+            padding: 0;
+        }
+
+        .founder-achievements li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 14px;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .founder-achievements li:last-child {
+            border-bottom: none;
+        }
+
+        .founder-achievements li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+
+        .linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .linkedin-link:hover {
+            color: var(--text);
+        }
+
+        /* ===== TECH SECTION ===== */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .tech-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .tech-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .tech-card-content {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .tech-tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            padding: 5px 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--green);
+        }
+
+        /* ===== ROLE SECTION ===== */
+        .role-card {
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--green));
+        }
+
+        .role-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .role-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .role-meta-item {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-meta-item span {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .role-description {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .role-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .role-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 28px;
+        }
+
+        .role-list li {
+            padding: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .role-list li::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 17px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-light);
+        }
+
+        .role-list.green li::before {
+            background: var(--green);
+        }
+
+        /* ===== PERKS ===== */
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .perk-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .perk-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .perk-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .perk-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ===== INTERVIEW PROCESS ===== */
+        .process-steps {
+            margin-top: 28px;
+            position: relative;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 20px;
+            padding-bottom: 32px;
+            position: relative;
+        }
+
+        .process-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .step-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-glow);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .step-line {
+            width: 2px;
+            flex: 1;
+            background: var(--border);
+            margin-top: 8px;
+        }
+
+        .step-content {
+            padding-top: 6px;
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .process-speed {
+            background: var(--green-glow);
+            border: 1px solid var(--green);
+            border-radius: var(--radius);
+            padding: 16px 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--green);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .cta-subtitle {
+            font-size: 17px;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #7c6cf0);
+            color: white;
+            box-shadow: 0 4px 24px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 32px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .footer-text a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        /* ===== WHY NOW BANNER ===== */
+        .why-now-banner {
+            background: linear-gradient(135deg, var(--accent-glow), var(--green-glow));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-top: 32px;
+        }
+
+        .why-now-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .why-now-items {
+            display: grid;
+            gap: 12px;
+        }
+
+        .why-now-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .why-now-bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--green-glow);
+            border: 1px solid var(--green);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--green);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .why-now-text {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 32px; }
+            .hero-tagline { font-size: 17px; }
+            .signal-grid { grid-template-columns: 1fr; }
+            .tech-grid { grid-template-columns: 1fr; }
+            .perks-grid { grid-template-columns: 1fr; }
+            .role-meta { flex-direction: column; gap: 8px; }
+            section { padding: 48px 0; }
+            .founder-header { flex-direction: column; }
+            .cta-section h2 { font-size: 28px; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-logo">A</div>
+            <h1>Aagman AI</h1>
+            <p class="hero-tagline">Building the AI layer that makes trading as simple as sending a message. One command. Multiple brokers. Zero complexity.</p>
+            <div class="hero-tags">
+                <span class="tag highlight">Just Launched</span>
+                <span class="tag">FinTech &times; AI</span>
+                <span class="tag">Bengaluru</span>
+                <span class="tag">Founded 2024</span>
+                <span class="tag">Backed &amp; Raising</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="fade-in">
+        <div class="container">
+            <p class="section-label">The Vision</p>
+            <p class="vision-text">
+                India has 150 million+ demat accounts, but most retail investors still struggle with clunky trading interfaces,
+                scattered across multiple broker platforms. Aagman AI is building a world where <em>any investor can place and manage
+                trades across multiple broker accounts through simple, natural commands</em> — safely, instantly, and without switching
+                between apps. Think of it as the AI copilot for every Indian retail investor.
+            </p>
+
+            <div class="founder-quote">
+                <p class="quote-text">You are right in the middle of the AI revolution. Either something amazing will come out of this, or it will be zero. We're not here to build a feature — we're building the future of how India trades.</p>
+                <div class="quote-author">
+                    <div class="quote-avatar">AK</div>
+                    <div>
+                        <div class="quote-name">Ajit Kumar</div>
+                        <div class="quote-title">Co-Founder & CEO</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY NOW -->
+    <section class="fade-in">
+        <div class="container">
+            <p class="section-label">Why Now</p>
+            <h2 style="font-size: 28px; margin-bottom: 12px;">This is a ground-floor moment.</h2>
+            <p style="font-size: 16px; color: var(--text-muted); line-height: 1.7; margin-bottom: 8px;">
+                Aagman AI just launched its product and is heading into its seed round. The team is small,
+                the problems are hard, and the surface area for impact is enormous.
+            </p>
+
+            <div class="signal-grid">
+                <div class="signal-card">
+                    <div class="signal-icon">🚀</div>
+                    <div class="signal-value green">Live</div>
+                    <div class="signal-label">Product just launched</div>
+                </div>
+                <div class="signal-card">
+                    <div class="signal-icon">💰</div>
+                    <div class="signal-value accent">Seed Round</div>
+                    <div class="signal-label">Currently raising</div>
+                </div>
+                <div class="signal-card">
+                    <div class="signal-icon">👥</div>
+                    <div class="signal-value orange">6 people</div>
+                    <div class="signal-label">Founding team only</div>
+                </div>
+            </div>
+
+            <div class="why-now-banner">
+                <div class="why-now-title">Why this timing matters for you:</div>
+                <div class="why-now-items">
+                    <div class="why-now-item">
+                        <div class="why-now-bullet">1</div>
+                        <div class="why-now-text"><strong>Pre-scale equity.</strong> Join before the seed round closes and the valuation jumps. Early employees at this stage get meaningful ownership.</div>
+                    </div>
+                    <div class="why-now-item">
+                        <div class="why-now-bullet">2</div>
+                        <div class="why-now-text"><strong>Architecture-level influence.</strong> The codebase is being built right now. You won't inherit legacy decisions — you'll make the foundational ones.</div>
+                    </div>
+                    <div class="why-now-item">
+                        <div class="why-now-bullet">3</div>
+                        <div class="why-now-text"><strong>AI + Fintech convergence.</strong> This is a once-in-a-decade window where AI capabilities meet massive fintech distribution in India.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDERS -->
+    <section class="fade-in">
+        <div class="container">
+            <p class="section-label">The Founders</p>
+            <h2 style="font-size: 28px; margin-bottom: 8px;">Built by operators, not first-timers.</h2>
+            <p style="font-size: 16px; color: var(--text-muted); margin-bottom: 32px;">Both founders have built and scaled fintech products used by millions. This is their third act.</p>
+
+            <div class="founder-card">
+                <div class="founder-header">
+                    <div class="founder-avatar">AK</div>
+                    <div>
+                        <div class="founder-name">Ajit Kumar</div>
+                        <div class="founder-role">Co-Founder & CEO</div>
+                        <div class="founder-badges">
+                            <span class="badge green">2 Exits</span>
+                            <span class="badge">IIT Alum</span>
+                            <span class="badge">Serial Founder</span>
+                            <span class="badge">20yr Fintech</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="founder-bio">
+                    Serial founder with two successful exits. Built Vest (India's first secured lending startup, acquired by CRED) and
+                    ETMoney from zero to 1M users with ₹1,000+ crore AUM. Spent 20 years in trading and wealth management — from
+                    Merrill Lynch to shipping fintech products across 50M+ devices at OPPO.
+                </p>
+                <ul class="founder-achievements">
+                    <li>Founded Vest → Acquired by CRED</li>
+                    <li>Built ETMoney: 0 → 1M users, ₹1,000cr AUM, ₹10cr revenue</li>
+                    <li>Launched fintech across 50M+ OPPO/Realme devices in India</li>
+                    <li>Previous: Merrill Lynch, Edelweiss, IIFL</li>
+                </ul>
+                <a href="#" class="linkedin-link">View on LinkedIn →</a>
+            </div>
+
+            <div class="founder-card">
+                <div class="founder-header">
+                    <div class="founder-avatar alt">AM</div>
+                    <div>
+                        <div class="founder-name">Amit Kumar</div>
+                        <div class="founder-role">Co-Founder</div>
+                        <div class="founder-badges">
+                            <span class="badge green">Product Leader</span>
+                            <span class="badge">IIT Alum</span>
+                            <span class="badge">Ex-Barclays</span>
+                            <span class="badge">6yr Fintech PM</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="founder-bio">
+                    Product leader who spent 6 years at Fisdom building India's investment platforms to million-dollar ARR.
+                    Before product, he was a quant developer at Barclays — writing C++ and Java for trading systems and managing
+                    global teams across Singapore, Tokyo, and Pune. Thinks product-first but goes deep on tech.
+                </p>
+                <ul class="founder-achievements">
+                    <li>Built multi-product investment platform at Fisdom → $M ARR</li>
+                    <li>Led teams of PMs, APMs & Designers for 6+ years</li>
+                    <li>AVP at Barclays: Fixed Income Analytics, global quant team</li>
+                </ul>
+                <a href="#" class="linkedin-link">View on LinkedIn →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="fade-in">
+        <div class="container">
+            <p class="section-label">The Technical Challenge</p>
+            <h2 style="font-size: 28px; margin-bottom: 8px;">Hard problems. Real stakes.</h2>
+            <p style="font-size: 16px; color: var(--text-muted); margin-bottom: 8px;">
+                This isn't a CRUD app. You're building a system where a single misunderstood command
+                could move real money. Latency matters. Reliability matters. Architecture matters.
+            </p>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-card-title">Core Stack</div>
+                    <div class="tech-tag-list">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">LLMs</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">AWS</span>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-card-title">Domain</div>
+                    <div class="tech-card-content">Multi-broker trading APIs, real-time order execution, NLP command parsing, financial-grade reliability</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-card-title">What You'll Own</div>
+                    <div class="tech-card-content">System architecture, code quality standards, scalability decisions, infrastructure — the entire technical foundation</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-card-title">Engineering Culture</div>
+                    <div class="tech-card-content">Zero bureaucracy. Ship daily. Break things thoughtfully. The founders review code and debate architecture with you.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE ROLE -->
+    <section class="fade-in">
+        <div class="container">
+            <p class="section-label">Open Role</p>
+            <div class="role-card">
+                <div class="role-title">Founding Engineer</div>
+                <div class="role-meta">
+                    <div class="role-meta-item">📍 <span>Indiranagar, Bengaluru</span> (flexible)</div>
+                    <div class="role-meta-item">💰 <span>₹20-40 LPA + significant equity</span></div>
+                    <div class="role-meta-item">⏱ <span>Immediate start</span></div>
+                </div>
+                <p class="role-description">
+                    Ajit is looking for someone who understands code structure, architecture, and the difference
+                    between good code and bad code. Not a front-end or back-end specialist — a fundamentals person
+                    who can own the system end to end. A zero-to-one builder, not a maintainer.
+                </p>
+
+                <div class="role-section-title">What we're looking for</div>
+                <ul class="role-list">
+                    <li>Deep understanding of software architecture and system design — the "why" behind code decisions</li>
+                    <li>Zero-to-one experience: you've built something from scratch, ideally failed a few times, and learned what matters</li>
+                    <li>Strong fundamentals over fancy frameworks — someone who can reason about problems from first principles</li>
+                    <li>Python proficiency, but the ability to learn and adapt fast matters more than any specific stack</li>
+                    <li>Hunger. This isn't a 9-to-5. It's a bet on yourself at the frontier of AI and fintech</li>
+                </ul>
+
+                <div class="role-section-title">What we explicitly don't care about</div>
+                <ul class="role-list green">
+                    <li>Your college name. Pedigree is not a filter — your work and thinking is</li>
+                    <li>Your current title. We care about what you've built, not what you're called</li>
+                    <li>Years of experience as a proxy for skill. Show us what you know</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERKS -->
+    <section class="fade-in">
+        <div class="container">
+            <p class="section-label">What You Get</p>
+            <h2 style="font-size: 28px; margin-bottom: 8px;">Built for builders, not employees.</h2>
+
+            <div class="perks-grid">
+                <div class="perk-card">
+                    <div class="perk-icon">📈</div>
+                    <div class="perk-title">Meaningful Equity</div>
+                    <div class="perk-desc">Pre-seed equity at founding-team stage. Ajit is open to pressuring the cash side and offering more ownership to the right person.</div>
+                </div>
+                <div class="perk-card">
+                    <div class="perk-icon">🤝</div>
+                    <div class="perk-title">Direct Founder Access</div>
+                    <div class="perk-desc">Report directly to the CEO. No layers. Every conversation is a decision. Both founders review code and debate architecture.</div>
+                </div>
+                <div class="perk-card">
+                    <div class="perk-icon">🏠</div>
+                    <div class="perk-title">Flexible Working</div>
+                    <div class="perk-desc">Indiranagar, Bangalore base. But this isn't a clock-in/clock-out job — work from wherever you do your best thinking.</div>
+                </div>
+                <div class="perk-card">
+                    <div class="perk-icon">🧠</div>
+                    <div class="perk-title">Ownership of the Stack</div>
+                    <div class="perk-desc">You're not maintaining someone else's code. You're making the architectural decisions that the next 50 engineers will build on top of.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERVIEW PROCESS -->
+    <section class="fade-in">
+        <div class="container">
+            <p class="section-label">Interview Process</p>
+            <h2 style="font-size: 28px; margin-bottom: 8px;">Fast, respectful, no BS.</h2>
+            <p style="font-size: 16px; color: var(--text-muted);">3 rounds. 10 days from first call to offer. We value your time.</p>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-indicator">
+                        <div class="step-number">1</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Initial Screening</div>
+                        <div class="step-desc">Quick intro call to understand your background, motivations, and what you're looking for. No trick questions.</div>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-indicator">
+                        <div class="step-number">2</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Founder Call + Culture Fit</div>
+                        <div class="step-desc">A two-way conversation with Ajit. He'll share the vision, you'll share your thinking. This is where both sides figure out alignment.</div>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-indicator">
+                        <div class="step-number">3</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-title">Technical Deep Dive</div>
+                        <div class="step-desc">Architecture discussion, code review, system design. We want to see how you think about problems, not whether you've memorized algorithms.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="process-speed">⚡ From first call to offer in ~10 days — 20 days faster than industry average</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Interested?</h2>
+            <p class="cta-subtitle">This is a two-way street. Ajit wants to convince you why this is worth your time, just as much as you'd convince him.</p>
+            <div class="cta-buttons">
+                <a href="mailto:ajit@aagman.ai?subject=Founding%20Engineer%20%E2%80%94%20Let%27s%20talk" class="btn btn-primary">
+                    Talk to Ajit →
+                </a>
+                <a href="https://www.linkedin.com/in/ajitkumar/" target="_blank" class="btn btn-secondary">
+                    View LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">Powered by <a href="https://uplers.com" target="_blank">Uplers</a> — Curated hiring for startups</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
